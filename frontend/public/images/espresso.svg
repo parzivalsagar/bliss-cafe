@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Espresso</title>
+  <rect width="400" height="300" fill="#f7efe5"/>
+  <circle cx="70" cy="65" r="42" fill="#e8d7c3"/>
+  <circle cx="330" cy="235" r="56" fill="#e8d7c3"/>
+  <ellipse cx="200" cy="270" rx="130" ry="16" fill="#d8c3a5"/>
+  <path d="M120 125 H270 V190 C270 232 240 252 205 252 H185 C150 252 120 232 120 190 Z" fill="#fffaf2" stroke="#6f4e37" stroke-width="8"/>
+  <path d="M270 145 H288 C315 145 328 160 328 178 C328 198 312 212 288 212 H270" fill="none" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="125" rx="75" ry="20" fill="#f3e2ce" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="125" rx="60" ry="12" fill="#6b3f24"/>
+  <text x="200" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#4b3423">Espresso</text>
+</svg>

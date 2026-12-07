@@ -1,0 +1,274 @@
+{
+  "info": {
+    "_postman_id": "c4f1d9a2-7b3e-4c8a-9e15-2d6f8a0b3c77",
+    "name": "Brew Bliss Cafe - Simple Backend",
+    "description": "Postman collection for the simple Express + MongoDB Atlas backend. No JWT or tokens are needed. Start the backend (npm start), select the environment, and run the requests in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000/api" }],
+  "item": [
+    {
+      "name": "1. Users",
+      "item": [
+        {
+          "name": "Register user (success)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                "if (pm.response.code === 201) { pm.environment.set('userId', pm.response.json().data.id); }"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Test123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users/register", "host": ["{{baseUrl}}"], "path": ["users", "register"] }
+          },
+          "response": [
+            { "name": "Success 201", "status": "201 Created", "code": 201, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"User registered successfully.\",\n  \"data\": { \"id\": \"665f...\", \"name\": \"Jane Doe\", \"email\": \"jane@example.com\" }\n}" },
+            { "name": "Duplicate email 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"An account with this email already exists.\"\n}" },
+            { "name": "Missing fields 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Name, email and password are required.\"\n}" }
+          ]
+        },
+        {
+          "name": "Register user (duplicate email)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Test123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users/register", "host": ["{{baseUrl}}"], "path": ["users", "register"] }
+          },
+          "response": [
+            { "name": "Failure 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"An account with this email already exists.\"\n}" }
+          ]
+        },
+        {
+          "name": "Login (correct password)",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"Test123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users/login", "host": ["{{baseUrl}}"], "path": ["users", "login"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"data\": { \"id\": \"665f...\", \"name\": \"Jane Doe\", \"email\": \"jane@example.com\" }\n}" },
+            { "name": "Wrong password 401", "status": "401 Unauthorized", "code": 401, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Invalid email or password.\"\n}" }
+          ]
+        },
+        {
+          "name": "Login (wrong password)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"WrongPass\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/users/login", "host": ["{{baseUrl}}"], "path": ["users", "login"] }
+          },
+          "response": [
+            { "name": "Failure 401", "status": "401 Unauthorized", "code": 401, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Invalid email or password.\"\n}" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Products",
+      "item": [
+        {
+          "name": "Get all products",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                "pm.test('Products array returned', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"data\": [\n    { \"_id\": \"...\", \"name\": \"Cappuccino\", \"description\": \"Espresso with steamed milk foam.\", \"price\": 120, \"category\": \"Hot Coffee\" }\n  ]\n}" }
+          ]
+        },
+        {
+          "name": "Get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"data\": { \"_id\": \"...\", \"name\": \"Cappuccino\", \"price\": 120 }\n}" },
+            { "name": "Invalid ID 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Invalid product ID.\"\n}" }
+          ]
+        },
+        {
+          "name": "Add product",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                "if (pm.response.code === 201) { pm.environment.set('productId', pm.response.json().data._id); }"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Caramel Latte\",\n  \"description\": \"Latte with caramel syrup.\",\n  \"price\": 170,\n  \"category\": \"Hot Coffee\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"] }
+          },
+          "response": [
+            { "name": "Success 201", "status": "201 Created", "code": 201, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Product added successfully.\",\n  \"data\": { \"_id\": \"...\", \"name\": \"Caramel Latte\", \"price\": 170, \"category\": \"Hot Coffee\" }\n}" },
+            { "name": "Missing fields 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Product name and price are required.\"\n}" }
+          ]
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 180,\n  \"description\": \"Updated price.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Product updated successfully.\",\n  \"data\": { \"_id\": \"...\", \"name\": \"Caramel Latte\", \"price\": 180 }\n}" }
+          ]
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/products/{{productId}}", "host": ["{{baseUrl}}"], "path": ["products", "{{productId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Product deleted successfully.\",\n  \"data\": { \"_id\": \"...\", \"name\": \"Caramel Latte\" }\n}" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Orders",
+      "item": [
+        {
+          "name": "Create order",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                "if (pm.response.code === 201) { pm.environment.set('orderId', pm.response.json().data._id); }"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"products\": [\n    { \"productId\": \"1\", \"name\": \"Cappuccino\", \"price\": 120, \"quantity\": 2 }\n  ],\n  \"totalAmount\": 240,\n  \"status\": \"Pending\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          },
+          "response": [
+            { "name": "Success 201", "status": "201 Created", "code": 201, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Order placed successfully.\",\n  \"data\": {\n    \"_id\": \"...\",\n    \"userId\": \"665f...\",\n    \"products\": [{ \"name\": \"Cappuccino\", \"price\": 120, \"quantity\": 2 }],\n    \"totalAmount\": 240,\n    \"status\": \"Pending\",\n    \"orderDate\": \"2026-01-01T10:00:00.000Z\"\n  }\n}" },
+            { "name": "Missing fields 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"userId and at least one product are required.\"\n}" }
+          ]
+        },
+        {
+          "name": "Get all orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/orders", "host": ["{{baseUrl}}"], "path": ["orders"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"data\": [{ \"_id\": \"...\", \"status\": \"Pending\", \"totalAmount\": 240 }]\n}" }
+          ]
+        },
+        {
+          "name": "Get order by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"data\": { \"_id\": \"...\", \"status\": \"Pending\", \"totalAmount\": 240 }\n}" },
+            { "name": "Invalid ID 400", "status": "400 Bad Request", "code": 400, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": false,\n  \"message\": \"Invalid order ID.\"\n}" }
+          ]
+        },
+        {
+          "name": "Update order status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Confirmed\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Order status updated.\",\n  \"data\": { \"_id\": \"...\", \"status\": \"Confirmed\" }\n}" }
+          ]
+        },
+        {
+          "name": "Delete order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/orders/{{orderId}}", "host": ["{{baseUrl}}"], "path": ["orders", "{{orderId}}"] }
+          },
+          "response": [
+            { "name": "Success 200", "status": "200 OK", "code": 200, "_postman_previewlanguage": "json", "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }], "cookie": [], "body": "{\n  \"success\": true,\n  \"message\": \"Order deleted successfully.\",\n  \"data\": { \"_id\": \"...\", \"status\": \"Confirmed\" }\n}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

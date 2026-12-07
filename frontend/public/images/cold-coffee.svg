@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Cold Coffee</title>
+  <rect width="400" height="300" fill="#f7efe5"/>
+  <circle cx="70" cy="65" r="42" fill="#e8d7c3"/>
+  <circle cx="330" cy="235" r="56" fill="#e8d7c3"/>
+  <ellipse cx="200" cy="270" rx="130" ry="16" fill="#d8c3a5"/>
+  <path d="M128 110 H270 L255 258 H145 Z" fill="#fffaf2" stroke="#6f4e37" stroke-width="8"/>
+  <path d="M210 112 L235 62" stroke="#6f4e37" stroke-width="8" stroke-linecap="round"/>
+  <path d="M146 136 H252 L250 160 H148 Z" fill="#a9724b"/>
+  <path d="M151 176 H248 L246 200 H153 Z" fill="#f3e2ce" opacity="0.7"/>
+  <text x="200" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#4b3423">Cold Coffee</text>
+</svg>

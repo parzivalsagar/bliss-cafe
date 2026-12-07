@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Cappuccino</title>
+  <rect width="400" height="300" fill="#f7efe5"/>
+  <circle cx="70" cy="65" r="42" fill="#e8d7c3"/>
+  <circle cx="330" cy="235" r="56" fill="#e8d7c3"/>
+  <ellipse cx="200" cy="270" rx="130" ry="16" fill="#d8c3a5"/>
+  <path d="M105 112 H285 V190 C285 236 249 260 205 260 H185 C141 260 105 236 105 190 Z" fill="#fffaf2" stroke="#6f4e37" stroke-width="8"/>
+  <path d="M285 136 H305 C336 136 350 153 350 174 C350 198 331 214 305 214 H283" fill="none" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="112" rx="90" ry="24" fill="#f3e2ce" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="112" rx="74" ry="14" fill="#b8835b"/>
+  <path d="M160 100 C170 90 180 108 190 98 C200 88 210 106 222 96" fill="none" stroke="#fff8ee" stroke-width="6" stroke-linecap="round"/>
+  <text x="200" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#4b3423">Cappuccino</text>
+</svg>

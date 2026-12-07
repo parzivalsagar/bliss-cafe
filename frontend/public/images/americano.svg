@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Americano</title>
+  <rect width="400" height="300" fill="#f7efe5"/>
+  <circle cx="70" cy="65" r="42" fill="#e8d7c3"/>
+  <circle cx="330" cy="235" r="56" fill="#e8d7c3"/>
+  <ellipse cx="200" cy="270" rx="130" ry="16" fill="#d8c3a5"/>
+  <path d="M115 120 H275 V190 C275 235 242 258 205 258 H185 C148 258 115 235 115 190 Z" fill="#fffaf2" stroke="#6f4e37" stroke-width="8"/>
+  <path d="M275 142 H295 C325 142 340 158 340 178 C340 200 322 214 295 214 H275" fill="none" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="120" rx="80" ry="22" fill="#f3e2ce" stroke="#6f4e37" stroke-width="8"/>
+  <ellipse cx="195" cy="120" rx="64" ry="13" fill="#7b4b2a"/>
+  <text x="200" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#4b3423">Americano</text>
+</svg>
